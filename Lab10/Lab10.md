@@ -2,10 +2,6 @@
 
 ## Solution
 ```
-/**
- * @param {Array<Function>} functions
- * @return {Promise<any>}
- */
 var promiseAll = function(functions) {
     return new Promise((resolve, reject) => {
         const results = new Array(functions.length);
@@ -20,27 +16,21 @@ var promiseAll = function(functions) {
         // like a for loop
         functions.forEach((fn, i) => {
             fn()
-                .then(value => {
-                    results[i] = value;
-                    resolved++;
+            .then(value => {
+                results[i] = value;
+                resolved++;
 
-                    // only resolve when all the promises are resolved
-                    if (resolved === functions.length) {
-                        resolve(results);
-                    }
-                })
+                // only resolve when all the promises are resolved
+                if (resolved === functions.length) {
+                    resolve(results);
+                 }
+            })
 
-                // return the first rejection 
-                .catch(reject);
+            // return the first rejection 
+            .catch(reject);
         });
     });
 };
-
-/**
- * const promise = promiseAll([() => new Promise(res => res(42))])
- * promise.then(console.log); // [42]
- */
-
 ```
 
 
